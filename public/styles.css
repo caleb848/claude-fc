@@ -1,0 +1,452 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #080808;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.overlay {
+  width: 760px;
+  background: #0e0e0e;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* ── Broadcast header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #1c1c1c 0%, #141414 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.header-left { display: flex; align-items: center; gap: 12px; }
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #dc2626;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px 3px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.match-info { display: flex; align-items: center; }
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.team-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.home-badge { background: #A32D2D; color: white; }
+.away-badge { background: #444; color: #ccc; }
+
+.team-name { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.05);
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.score-num {
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  min-width: 18px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.score-sep { font-size: 14px; opacity: 0.3; font-weight: 400; }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.match-clock {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.04);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mute-btn {
+  background: rgba(255,255,255,0.04);
+  border: none;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 5px;
+  display: flex;
+  transition: all 0.2s;
+}
+.mute-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+.mute-btn.muted .sound-wave { display: none; }
+
+/* ── Pitch ── */
+.pitch-container {
+  position: relative;
+  padding: 12px 14px;
+  background: #0e0e0e;
+}
+
+.pitch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── Banner ── */
+.banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.banner-inner {
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  padding: 14px 48px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banner-text {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.banner-sub {
+  font-size: 11px;
+  opacity: 0.4;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.banner.show {
+  animation: banner-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.banner.hide {
+  animation: banner-out 0.25s ease-in forwards;
+}
+
+@keyframes banner-in {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes banner-out {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+}
+
+.banner.goal-banner .banner-inner {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+}
+.banner.goal-banner .banner-text {
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.banner.miss-banner .banner-inner { border-color: rgba(220, 38, 38, 0.3); }
+.banner.miss-banner .banner-text { color: #ef4444; }
+
+.banner.kickoff-banner .banner-inner { border-color: rgba(34, 197, 94, 0.3); }
+.banner.kickoff-banner .banner-text { color: #22c55e; }
+
+/* ── Jersey inset card ── */
+.jersey-card {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 6px 6px 4px;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.jersey-card:hover { opacity: 1; }
+
+/* ── VAR icon ── */
+.var-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.var-icon.show {
+  animation: var-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes var-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-15deg); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+/* ── Status bar ── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #444;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.status-dot.connected { background: #22c55e; }
+.status-dot.active { background: #eab308; animation: pulse-dot 1s ease-in-out infinite; }
+.status-dot.goal { background: #22c55e; animation: pulse-dot 0.4s ease-in-out 4; }
+.status-dot.error { background: #dc2626; }
+
+.status-text { opacity: 0.5; flex: 1; }
+.status-keys { opacity: 0.2; font-size: 10px; }
+
+/* ══════════════════════════════
+   Animations by data-state
+   ══════════════════════════════ */
+
+/* Idle */
+[data-state="idle"] #player {
+  animation: idle-breathe 3s ease-in-out infinite;
+}
+
+@keyframes idle-breathe {
+  0%, 100% { transform: translate(160px, 100px); }
+  50% { transform: translate(160px, 98px); }
+}
+
+/* Dribble / Working */
+[data-state="dribble"] #player,
+[data-state="working"] #player {
+  animation: player-run 0.4s ease-in-out infinite;
+}
+
+[data-state="dribble"] #ball,
+[data-state="working"] #ball {
+  animation: ball-dribble 0.3s ease-in-out infinite;
+}
+
+[data-state="dribble"] #right-leg,
+[data-state="working"] #right-leg {
+  animation: leg-stride 0.4s ease-in-out infinite;
+  transform-origin: 26px 52px;
+}
+
+[data-state="dribble"] #left-leg,
+[data-state="working"] #left-leg {
+  animation: leg-stride-alt 0.4s ease-in-out infinite;
+  transform-origin: 10px 52px;
+}
+
+@keyframes player-run {
+  0%, 100% { transform: translate(160px, 100px); }
+  50% { transform: translate(163px, 96px); }
+}
+
+@keyframes ball-dribble {
+  0%, 100% { transform: translate(205px, 206px); }
+  50% { transform: translate(212px, 204px); }
+}
+
+@keyframes leg-stride {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes leg-stride-alt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+/* Goal */
+[data-state="goal"] #ball {
+  animation: shoot 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-state="goal"] #right-leg {
+  animation: kick-power 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  transform-origin: 26px 52px;
+}
+
+[data-state="goal"] #player {
+  animation: goal-celebrate 2s ease-in-out 0.7s;
+}
+
+@keyframes shoot {
+  0% { transform: translate(205px, 206px) scale(1); }
+  25% { transform: translate(350px, 160px) scale(1); }
+  60% { transform: translate(500px, 140px) scale(0.9); }
+  100% { transform: translate(680px, 138px) scale(0.75); }
+}
+
+@keyframes kick-power {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-40deg); }
+  60% { transform: rotate(20deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes goal-celebrate {
+  0%, 100% { transform: translate(160px, 100px); }
+  15% { transform: translate(160px, 78px) rotate(-5deg); }
+  30% { transform: translate(160px, 100px); }
+  45% { transform: translate(160px, 82px) rotate(5deg); }
+  60% { transform: translate(160px, 100px); }
+  75% { transform: translate(160px, 88px); }
+}
+
+/* Miss */
+[data-state="miss"] #ball {
+  animation: miss-shoot 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-state="miss"] #right-leg {
+  animation: kick-power 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  transform-origin: 26px 52px;
+}
+
+@keyframes miss-shoot {
+  0% { transform: translate(205px, 206px) scale(1); }
+  30% { transform: translate(400px, 100px) rotate(180deg) scale(1); }
+  60% { transform: translate(560px, 50px) rotate(400deg) scale(0.7); }
+  100% { transform: translate(700px, 20px) rotate(600deg) scale(0.4); opacity: 0; }
+}
+
+/* VAR */
+[data-state="var"] #head {
+  animation: look-up 1.2s ease-in-out;
+}
+
+[data-state="var"] #player {
+  animation: var-stand 1.2s ease-in-out;
+}
+
+@keyframes look-up {
+  0%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-6px) rotate(-8deg); }
+}
+
+@keyframes var-stand {
+  0%, 100% { transform: translate(160px, 100px); }
+  50% { transform: translate(160px, 98px); }
+}
+
+/* Assist */
+[data-state="assist"] #player {
+  animation: assist-celebrate 0.9s ease-in-out;
+}
+
+@keyframes assist-celebrate {
+  0%, 100% { transform: translate(160px, 100px); }
+  25% { transform: translate(160px, 84px) rotate(-3deg); }
+  50% { transform: translate(160px, 100px); }
+  75% { transform: translate(160px, 90px) rotate(3deg); }
+}
+
+/* Kickoff */
+[data-state="kickoff"] #ball {
+  animation: kickoff-roll 0.9s ease-out forwards;
+}
+
+@keyframes kickoff-roll {
+  0% { transform: translate(352px, 138px) scale(1.1); }
+  100% { transform: translate(205px, 206px) scale(1); }
+}
+
+/* Goal net reaction */
+[data-state="goal"] #goal-frame {
+  animation: net-bulge 0.5s ease-out 0.55s;
+}
+
+@keyframes net-bulge {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(5px); }
+  70% { transform: translateX(-2px); }
+}

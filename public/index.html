@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude FC vs. The Codebase</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="overlay">
+    <!-- Broadcast-style scoreboard header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+        <div class="match-info">
+          <div class="team-row">
+            <div class="team home">
+              <span class="team-badge home-badge">CF</span>
+              <span class="team-name">Claude FC</span>
+            </div>
+            <div class="score-display">
+              <span class="score-num" id="goals">0</span>
+              <span class="score-sep">-</span>
+              <span class="score-num" id="misses">0</span>
+            </div>
+            <div class="team away">
+              <span class="team-name">The Codebase</span>
+              <span class="team-badge away-badge">TC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="match-clock" id="matchClock">00:00</div>
+        <button class="mute-btn" id="muteBtn" title="Toggle sound">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pitch -->
+    <div class="pitch-container" id="pitch" data-state="idle">
+      <svg class="pitch-svg" viewBox="0 0 720 280" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <!-- Grass stripe pattern -->
+          <pattern id="grass-light" patternUnits="userSpaceOnUse" width="80" height="280">
+            <rect width="40" height="280" fill="#2e8b4a"/>
+            <rect x="40" width="40" height="280" fill="#2a8045"/>
+          </pattern>
+          <!-- Net pattern -->
+          <pattern id="net" patternUnits="userSpaceOnUse" width="6" height="6">
+            <path d="M0 0L6 6M6 0L0 6" stroke="rgba(255,255,255,0.25)" stroke-width="0.4" fill="none"/>
+          </pattern>
+          <!-- Subtle vignette -->
+          <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.15)"/>
+          </radialGradient>
+          <!-- Shadow filter -->
+          <filter id="playerShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/>
+          </filter>
+          <filter id="ballShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0.5" dy="1.5" stdDeviation="1" flood-color="rgba(0,0,0,0.3)"/>
+          </filter>
+        </defs>
+
+        <!-- Grass base -->
+        <rect width="720" height="280" fill="url(#grass-light)" rx="8"/>
+        <!-- Vignette overlay -->
+        <rect width="720" height="280" fill="url(#vignette)" rx="8"/>
+
+        <!-- Pitch markings -->
+        <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none">
+          <!-- Outer boundary -->
+          <rect x="14" y="14" width="692" height="252" rx="3"/>
+          <!-- Center line -->
+          <line x1="360" y1="14" x2="360" y2="266"/>
+          <!-- Center circle -->
+          <circle cx="360" cy="140" r="42"/>
+          <circle cx="360" cy="140" r="3" fill="rgba(255,255,255,0.5)"/>
+          <!-- Right penalty box -->
+          <rect x="596" y="62" width="110" height="156"/>
+          <!-- Right 6-yard box -->
+          <rect x="646" y="98" width="60" height="84"/>
+          <!-- Penalty spot -->
+          <circle cx="628" cy="140" r="2" fill="rgba(255,255,255,0.5)"/>
+          <!-- Penalty arc -->
+          <path d="M596 110 A30 30 0 0 0 596 170" stroke-dasharray="3 3"/>
+          <!-- Left corner arcs -->
+          <path d="M14 22 A8 8 0 0 0 22 14"/>
+          <path d="M14 258 A8 8 0 0 1 22 266"/>
+          <!-- Right corner arcs -->
+          <path d="M698 14 A8 8 0 0 0 706 22"/>
+          <path d="M706 258 A8 8 0 0 0 698 266"/>
+        </g>
+
+        <!-- Goal structure -->
+        <g id="goal-frame">
+          <!-- Net background -->
+          <rect x="686" y="88" width="26" height="104" fill="url(#net)" opacity="0.8"/>
+          <!-- Net depth shading -->
+          <rect x="686" y="88" width="26" height="104" fill="rgba(0,0,0,0.08)"/>
+          <!-- Posts -->
+          <line x1="686" y1="86" x2="686" y2="194" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="686" y1="86" x2="712" y2="86" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="686" y1="194" x2="712" y2="194" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Post highlights -->
+          <line x1="687" y1="88" x2="687" y2="192" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        </g>
+
+        <!-- Player -->
+        <g id="player" filter="url(#playerShadow)" transform="translate(160, 100)">
+          <!-- Ground shadow -->
+          <ellipse cx="18" cy="95" rx="22" ry="5" fill="rgba(0,0,0,0.18)"/>
+
+          <!-- Left leg -->
+          <g id="left-leg">
+            <!-- Thigh (white shorts) -->
+            <line x1="10" y1="52" x2="6" y2="64" stroke="white" stroke-width="7" stroke-linecap="round"/>
+            <!-- Shin (skin) -->
+            <line x1="6" y1="62" x2="2" y2="76" stroke="#E8B860" stroke-width="5" stroke-linecap="round"/>
+            <!-- Sock (red) -->
+            <line x1="2" y1="72" x2="0" y2="85" stroke="#A32D2D" stroke-width="6" stroke-linecap="round"/>
+            <!-- Sock band (white) -->
+            <line x1="1.5" y1="77" x2="1" y2="79" stroke="white" stroke-width="6" stroke-linecap="round"/>
+            <!-- Boot -->
+            <path d="M-4 84 Q-6 87 -4 89 L6 89 Q8 87 6 84 Z" fill="#1a1a1a"/>
+          </g>
+
+          <!-- Right leg (kicking leg) -->
+          <g id="right-leg">
+            <!-- Thigh (white shorts) -->
+            <line x1="26" y1="52" x2="30" y2="64" stroke="white" stroke-width="7" stroke-linecap="round"/>
+            <!-- Shin (skin) -->
+            <line x1="30" y1="62" x2="34" y2="76" stroke="#E8B860" stroke-width="5" stroke-linecap="round"/>
+            <!-- Sock (red) -->
+            <line x1="34" y1="72" x2="36" y2="85" stroke="#A32D2D" stroke-width="6" stroke-linecap="round"/>
+            <!-- Sock band (white) -->
+            <line x1="34.5" y1="77" x2="35" y2="79" stroke="white" stroke-width="6" stroke-linecap="round"/>
+            <!-- Boot -->
+            <path d="M30 84 Q28 87 30 89 L40 89 Q42 87 40 84 Z" fill="#1a1a1a"/>
+          </g>
+
+          <!-- Torso / Jersey -->
+          <g id="torso">
+            <!-- Jersey body (red) -->
+            <path d="M4 16 L2 54 L34 54 L32 16 Z" fill="#A32D2D"/>
+            <!-- Jersey side shading -->
+            <path d="M4 16 L2 54 L10 54 L12 16 Z" fill="rgba(0,0,0,0.1)"/>
+
+            <!-- White sleeve left -->
+            <path d="M4 16 L-8 24 L-5 34 L6 26 Z" fill="white"/>
+            <path d="M4 16 L-8 24 L-7 26 L5 18 Z" fill="rgba(0,0,0,0.05)"/>
+
+            <!-- White sleeve right -->
+            <path d="M32 16 L44 24 L41 34 L30 26 Z" fill="white"/>
+
+            <!-- Collar (white V-neck) -->
+            <path d="M10 16 L18 22 L26 16" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- Number 10 front -->
+            <text x="18" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="14" fill="white" opacity="0.85">10</text>
+
+            <!-- Jersey bottom trim -->
+            <line x1="4" y1="53" x2="32" y2="53" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          </g>
+
+          <!-- Arms (skin) -->
+          <line x1="-6" y1="28" x2="-10" y2="42" stroke="#E8B860" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="42" y1="28" x2="46" y2="42" stroke="#E8B860" stroke-width="4.5" stroke-linecap="round"/>
+
+          <!-- Head -->
+          <g id="head">
+            <!-- Neck -->
+            <rect x="12" y="8" width="12" height="10" rx="4" fill="#E8B860"/>
+            <!-- Head shape -->
+            <ellipse cx="18" cy="2" r="13" ry="14" fill="#E8B860"/>
+            <!-- Hair (dark, textured) -->
+            <path d="M5 -2 Q6 -16 18 -16 Q30 -16 31 -2 Q29 -10 18 -11 Q7 -10 5 -2" fill="#1e1209"/>
+            <path d="M7 -1 Q8 -8 14 -10" fill="none" stroke="#1e1209" stroke-width="2"/>
+            <path d="M29 -1 Q28 -8 22 -10" fill="none" stroke="#1e1209" stroke-width="2"/>
+            <!-- Ear -->
+            <ellipse cx="31" cy="0" rx="3" ry="4" fill="#D4A24E"/>
+            <!-- Eye -->
+            <circle cx="24" cy="-1" r="2" fill="#1e1209"/>
+            <circle cx="24.5" cy="-1.5" r="0.6" fill="white"/>
+            <!-- Eyebrow -->
+            <path d="M22 -4 L27 -5" stroke="#1e1209" stroke-width="1.2" stroke-linecap="round"/>
+            <!-- Mouth -->
+            <path d="M22 4 Q25 6 28 4" fill="none" stroke="#8B6530" stroke-width="0.8"/>
+          </g>
+        </g>
+
+        <!-- Ball -->
+        <g id="ball" filter="url(#ballShadow)" transform="translate(205, 206)">
+          <circle cx="0" cy="0" r="8" fill="white"/>
+          <path d="M-2.5 -4L0 -7L3 -4L2 -0.5L-2 -0.5Z" fill="#222" opacity="0.65"/>
+          <path d="M-6 1.5L-4 -1.5L-1 1.5L-3.5 4Z" fill="#222" opacity="0.45"/>
+          <path d="M2 2L4.5 -0.5L7 1L5 4.5Z" fill="#222" opacity="0.45"/>
+          <path d="M-1 4L1 6.5L-2 7Z" fill="#222" opacity="0.35"/>
+          <!-- Ball shine -->
+          <circle cx="-2" cy="-3" r="2" fill="white" opacity="0.4"/>
+        </g>
+      </svg>
+
+      <!-- Banner overlay -->
+      <div class="banner" id="banner">
+        <div class="banner-inner">
+          <span class="banner-text" id="bannerText">KICK OFF</span>
+          <span class="banner-sub" id="bannerSub"></span>
+        </div>
+      </div>
+
+      <!-- Jersey inset card -->
+      <div class="jersey-card" id="jerseyCard">
+        <svg viewBox="0 0 56 76" width="56" height="76">
+          <!-- Jersey back (red) -->
+          <path d="M6 16 L6 62 L50 62 L50 16 L38 10 L18 10 Z" fill="#A32D2D"/>
+          <!-- Slight shading -->
+          <path d="M6 16 L6 62 L16 62 L16 16 Z" fill="rgba(0,0,0,0.08)"/>
+          <!-- White sleeve hints -->
+          <path d="M6 16 L0 22 L0 30 L6 24 Z" fill="white"/>
+          <path d="M50 16 L56 22 L56 30 L50 24 Z" fill="white"/>
+          <!-- Collar back -->
+          <path d="M18 10 L28 12 L38 10" fill="none" stroke="white" stroke-width="1.5"/>
+          <!-- CALEB text -->
+          <text x="28" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="6.5" fill="white" letter-spacing="1.2">CALEB</text>
+          <!-- Number 10 -->
+          <text x="28" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="white">10</text>
+          <!-- Bottom trim -->
+          <line x1="8" y1="61" x2="48" y2="61" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+        </svg>
+      </div>
+
+      <!-- VAR icon -->
+      <div class="var-icon" id="varIcon">
+        <svg width="36" height="44" viewBox="0 0 36 44">
+          <rect x="2" y="2" width="32" height="40" rx="4" fill="#FFD700" stroke="#B8860B" stroke-width="1.5"/>
+          <text x="18" y="27" text-anchor="middle" font-family="Inter" font-weight="900" font-size="11" fill="#333">VAR</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Waiting for connection...</span>
+      <span class="status-keys">Press 1-7 to test</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
