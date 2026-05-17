@@ -47,164 +47,256 @@
     <div class="pitch-container" id="pitch" data-state="idle">
       <svg class="pitch-svg" viewBox="0 0 720 280" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <!-- Grass stripe pattern -->
           <pattern id="grass-light" patternUnits="userSpaceOnUse" width="80" height="280">
             <rect width="40" height="280" fill="#2e8b4a"/>
             <rect x="40" width="40" height="280" fill="#2a8045"/>
           </pattern>
-          <!-- Net pattern -->
           <pattern id="net" patternUnits="userSpaceOnUse" width="6" height="6">
             <path d="M0 0L6 6M6 0L0 6" stroke="rgba(255,255,255,0.25)" stroke-width="0.4" fill="none"/>
           </pattern>
-          <!-- Subtle vignette -->
           <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
             <stop offset="0%" stop-color="transparent"/>
             <stop offset="100%" stop-color="rgba(0,0,0,0.15)"/>
           </radialGradient>
-          <!-- Shadow filter -->
           <filter id="playerShadow" x="-50%" y="-50%" width="200%" height="200%">
             <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/>
+          </filter>
+          <filter id="defShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="rgba(0,0,0,0.3)"/>
           </filter>
           <filter id="ballShadow" x="-50%" y="-50%" width="200%" height="200%">
             <feDropShadow dx="0.5" dy="1.5" stdDeviation="1" flood-color="rgba(0,0,0,0.3)"/>
           </filter>
         </defs>
 
-        <!-- Grass base -->
+        <!-- Grass -->
         <rect width="720" height="280" fill="url(#grass-light)" rx="8"/>
-        <!-- Vignette overlay -->
         <rect width="720" height="280" fill="url(#vignette)" rx="8"/>
 
         <!-- Pitch markings -->
         <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none">
-          <!-- Outer boundary -->
           <rect x="14" y="14" width="692" height="252" rx="3"/>
-          <!-- Center line -->
           <line x1="360" y1="14" x2="360" y2="266"/>
-          <!-- Center circle -->
           <circle cx="360" cy="140" r="42"/>
           <circle cx="360" cy="140" r="3" fill="rgba(255,255,255,0.5)"/>
-          <!-- Right penalty box -->
           <rect x="596" y="62" width="110" height="156"/>
-          <!-- Right 6-yard box -->
           <rect x="646" y="98" width="60" height="84"/>
-          <!-- Penalty spot -->
           <circle cx="628" cy="140" r="2" fill="rgba(255,255,255,0.5)"/>
-          <!-- Penalty arc -->
           <path d="M596 110 A30 30 0 0 0 596 170" stroke-dasharray="3 3"/>
-          <!-- Left corner arcs -->
           <path d="M14 22 A8 8 0 0 0 22 14"/>
           <path d="M14 258 A8 8 0 0 1 22 266"/>
-          <!-- Right corner arcs -->
           <path d="M698 14 A8 8 0 0 0 706 22"/>
           <path d="M706 258 A8 8 0 0 0 698 266"/>
         </g>
 
         <!-- Goal structure -->
         <g id="goal-frame">
-          <!-- Net background -->
           <rect x="686" y="88" width="26" height="104" fill="url(#net)" opacity="0.8"/>
-          <!-- Net depth shading -->
           <rect x="686" y="88" width="26" height="104" fill="rgba(0,0,0,0.08)"/>
-          <!-- Posts -->
           <line x1="686" y1="86" x2="686" y2="194" stroke="white" stroke-width="4" stroke-linecap="round"/>
           <line x1="686" y1="86" x2="712" y2="86" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
           <line x1="686" y1="194" x2="712" y2="194" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Post highlights -->
           <line x1="687" y1="88" x2="687" y2="192" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
         </g>
 
-        <!-- Player -->
-        <g id="player" filter="url(#playerShadow)" transform="translate(160, 100)">
-          <!-- Ground shadow -->
+        <!-- ═══ GOALKEEPER (dark navy kit, #1) ═══ -->
+        <g id="goalkeeper" filter="url(#defShadow)">
+          <ellipse cx="12" cy="68" rx="14" ry="4" fill="rgba(0,0,0,0.15)"/>
+          <!-- Legs -->
+          <line x1="7" y1="38" x2="4" y2="52" stroke="#F0C080" stroke-width="4" stroke-linecap="round"/>
+          <line x1="17" y1="38" x2="20" y2="52" stroke="#F0C080" stroke-width="4" stroke-linecap="round"/>
+          <line x1="4" y1="50" x2="2" y2="60" stroke="#e6b800" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="20" y1="50" x2="22" y2="60" stroke="#e6b800" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-1 59 L7 59 Q8 62 6 63 L-1 63 Z" fill="#1a1a1a"/>
+          <path d="M19 59 L27 59 Q28 62 26 63 L19 63 Z" fill="#1a1a1a"/>
+          <!-- Jersey (neon yellow/green goalkeeper kit) -->
+          <path d="M3 12 L1 40 L23 40 L21 12 Z" fill="#c8e600"/>
+          <path d="M3 12 L-6 18 L-4 26 L4 20 Z" fill="#c8e600"/>
+          <path d="M21 12 L30 18 L28 26 L20 20 Z" fill="#c8e600"/>
+          <text x="12" y="32" text-anchor="middle" font-family="Inter" font-weight="900" font-size="10" fill="#333" opacity="0.7">1</text>
+          <!-- Arms (gloves) -->
+          <line x1="-4" y1="20" x2="-8" y2="32" stroke="#F0C080" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="-9" cy="33" r="3" fill="#333"/>
+          <line x1="28" y1="20" x2="32" y2="32" stroke="#F0C080" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="33" cy="33" r="3" fill="#333"/>
+          <!-- Head -->
+          <rect x="8" y="5" width="8" height="8" rx="3" fill="#F0C080"/>
+          <ellipse cx="12" cy="0" r="9" ry="10" fill="#F0C080"/>
+          <path d="M3 -2 Q4 -12 12 -12 Q20 -12 21 -2 Q19 -7 12 -8 Q5 -7 3 -2" fill="#222"/>
+          <circle cx="16" cy="-1" r="1.5" fill="#222"/>
+          <path d="M14 3 Q16 4 18 3" fill="none" stroke="#8B6530" stroke-width="0.7"/>
+        </g>
+
+        <!-- ═══ DEFENDER 1 (center-back, navy blue kit, #4) ═══ -->
+        <g id="defender1" filter="url(#defShadow)">
+          <ellipse cx="14" cy="72" rx="16" ry="4" fill="rgba(0,0,0,0.15)"/>
+          <!-- Legs -->
+          <line x1="8" y1="42" x2="5" y2="55" stroke="#D4A67D" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="20" y1="42" x2="23" y2="55" stroke="#D4A67D" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="5" y1="52" x2="3" y2="64" stroke="#1a2744" stroke-width="5" stroke-linecap="round"/>
+          <line x1="23" y1="52" x2="25" y2="64" stroke="#1a2744" stroke-width="5" stroke-linecap="round"/>
+          <line x1="3.5" y1="58" x2="3" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <line x1="24" y1="58" x2="24.5" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <path d="M0 63 L8 63 Q9 66 7 67 L0 67 Z" fill="#1a1a1a"/>
+          <path d="M21 63 L29 63 Q30 66 28 67 L21 67 Z" fill="#1a1a1a"/>
+          <!-- Jersey (navy blue) -->
+          <path d="M4 14 L2 44 L26 44 L24 14 Z" fill="#1a2744"/>
+          <path d="M4 14 L-6 20 L-3 28 L5 22 Z" fill="#1a2744"/>
+          <path d="M24 14 L34 20 L31 28 L23 22 Z" fill="#1a2744"/>
+          <path d="M9 14 L14 18 L19 14" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+          <text x="14" y="35" text-anchor="middle" font-family="Inter" font-weight="900" font-size="11" fill="white" opacity="0.8">4</text>
+          <!-- Arms -->
+          <line x1="-4" y1="22" x2="-7" y2="34" stroke="#D4A67D" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="32" y1="22" x2="35" y2="34" stroke="#D4A67D" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Head -->
+          <rect x="9" y="6" width="10" height="9" rx="3" fill="#D4A67D"/>
+          <ellipse cx="14" cy="0" r="10" ry="11" fill="#D4A67D"/>
+          <path d="M4 -1 Q5 -12 14 -12 Q23 -12 24 -1 Q22 -7 14 -8 Q6 -7 4 -1" fill="#1a1209"/>
+          <ellipse cx="24" cy="0" rx="2.5" ry="3" fill="#C4966D"/>
+          <circle cx="18" cy="-1" r="1.5" fill="#1a1209"/>
+          <path d="M16 -3.5 L21 -4.5" stroke="#1a1209" stroke-width="1" stroke-linecap="round"/>
+          <path d="M16 3 Q18 5 21 3" fill="none" stroke="#6B4530" stroke-width="0.7"/>
+        </g>
+
+        <!-- ═══ DEFENDER 2 (center-back, navy blue kit, #5) ═══ -->
+        <g id="defender2" filter="url(#defShadow)">
+          <ellipse cx="14" cy="72" rx="16" ry="4" fill="rgba(0,0,0,0.15)"/>
+          <!-- Legs -->
+          <line x1="8" y1="42" x2="5" y2="55" stroke="#8B6540" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="20" y1="42" x2="23" y2="55" stroke="#8B6540" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="5" y1="52" x2="3" y2="64" stroke="#1a2744" stroke-width="5" stroke-linecap="round"/>
+          <line x1="23" y1="52" x2="25" y2="64" stroke="#1a2744" stroke-width="5" stroke-linecap="round"/>
+          <line x1="3.5" y1="58" x2="3" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <line x1="24" y1="58" x2="24.5" y2="60" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <path d="M0 63 L8 63 Q9 66 7 67 L0 67 Z" fill="#1a1a1a"/>
+          <path d="M21 63 L29 63 Q30 66 28 67 L21 67 Z" fill="#1a1a1a"/>
+          <!-- Jersey (navy blue) -->
+          <path d="M4 14 L2 44 L26 44 L24 14 Z" fill="#1a2744"/>
+          <path d="M4 14 L-6 20 L-3 28 L5 22 Z" fill="#1a2744"/>
+          <path d="M24 14 L34 20 L31 28 L23 22 Z" fill="#1a2744"/>
+          <path d="M9 14 L14 18 L19 14" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+          <text x="14" y="35" text-anchor="middle" font-family="Inter" font-weight="900" font-size="11" fill="white" opacity="0.8">5</text>
+          <!-- Arms -->
+          <line x1="-4" y1="22" x2="-7" y2="34" stroke="#8B6540" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="32" y1="22" x2="35" y2="34" stroke="#8B6540" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Head -->
+          <rect x="9" y="6" width="10" height="9" rx="3" fill="#8B6540"/>
+          <ellipse cx="14" cy="0" r="10" ry="11" fill="#8B6540"/>
+          <path d="M4 -3 Q5 -12 14 -13 Q23 -12 24 -3 Q22 -8 14 -9 Q6 -8 4 -3" fill="#0a0a0a"/>
+          <ellipse cx="24" cy="0" rx="2.5" ry="3" fill="#7B5530"/>
+          <circle cx="18" cy="-1" r="1.5" fill="#0a0a0a"/>
+          <path d="M16 -3.5 L21 -4.5" stroke="#0a0a0a" stroke-width="1" stroke-linecap="round"/>
+          <path d="M16 3 Q18 5 21 3" fill="none" stroke="#4a3020" stroke-width="0.7"/>
+        </g>
+
+        <!-- ═══ DEFENDER 3 (right-back, navy blue kit, #2) ═══ -->
+        <g id="defender3" filter="url(#defShadow)">
+          <ellipse cx="14" cy="68" rx="15" ry="4" fill="rgba(0,0,0,0.15)"/>
+          <!-- Legs -->
+          <line x1="8" y1="40" x2="5" y2="52" stroke="#F0C080" stroke-width="4" stroke-linecap="round"/>
+          <line x1="20" y1="40" x2="23" y2="52" stroke="#F0C080" stroke-width="4" stroke-linecap="round"/>
+          <line x1="5" y1="50" x2="3" y2="61" stroke="#1a2744" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="23" y1="50" x2="25" y2="61" stroke="#1a2744" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="3.5" y1="56" x2="3" y2="58" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="24" y1="56" x2="24.5" y2="58" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M0 60 L8 60 Q9 63 7 64 L0 64 Z" fill="#1a1a1a"/>
+          <path d="M21 60 L29 60 Q30 63 28 64 L21 64 Z" fill="#1a1a1a"/>
+          <!-- Jersey (navy blue) -->
+          <path d="M4 13 L2 42 L26 42 L24 13 Z" fill="#1a2744"/>
+          <path d="M4 13 L-5 18 L-3 26 L5 21 Z" fill="#1a2744"/>
+          <path d="M24 13 L33 18 L31 26 L23 21 Z" fill="#1a2744"/>
+          <path d="M9 13 L14 17 L19 13" fill="none" stroke="#4a6fa5" stroke-width="1.5"/>
+          <text x="14" y="33" text-anchor="middle" font-family="Inter" font-weight="900" font-size="10" fill="white" opacity="0.8">2</text>
+          <!-- Arms -->
+          <line x1="-3" y1="20" x2="-6" y2="32" stroke="#F0C080" stroke-width="3" stroke-linecap="round"/>
+          <line x1="31" y1="20" x2="34" y2="32" stroke="#F0C080" stroke-width="3" stroke-linecap="round"/>
+          <!-- Head -->
+          <rect x="9" y="5" width="10" height="9" rx="3" fill="#F0C080"/>
+          <ellipse cx="14" cy="0" r="9.5" ry="10.5" fill="#F0C080"/>
+          <path d="M5 -2 Q6 -11 14 -11 Q22 -11 23 -2 Q21 -7 14 -8 Q7 -7 5 -2" fill="#6B3A1F"/>
+          <ellipse cx="23.5" cy="0" rx="2.5" ry="3" fill="#E0B070"/>
+          <circle cx="18" cy="-1" r="1.5" fill="#3a1a09"/>
+          <path d="M15 3 Q17 4.5 20 3" fill="none" stroke="#8B6530" stroke-width="0.7"/>
+        </g>
+
+        <!-- ═══ ØDEGAARD / CALEB (red-white Arsenal kit, #10, captain) ═══ -->
+        <g id="player" filter="url(#playerShadow)">
           <ellipse cx="18" cy="95" rx="22" ry="5" fill="rgba(0,0,0,0.18)"/>
 
           <!-- Left leg -->
           <g id="left-leg">
-            <!-- Thigh (white shorts) -->
             <line x1="10" y1="52" x2="6" y2="64" stroke="white" stroke-width="7" stroke-linecap="round"/>
-            <!-- Shin (skin) -->
-            <line x1="6" y1="62" x2="2" y2="76" stroke="#E8B860" stroke-width="5" stroke-linecap="round"/>
-            <!-- Sock (red) -->
+            <line x1="6" y1="62" x2="2" y2="76" stroke="#F0C8A0" stroke-width="5" stroke-linecap="round"/>
             <line x1="2" y1="72" x2="0" y2="85" stroke="#A32D2D" stroke-width="6" stroke-linecap="round"/>
-            <!-- Sock band (white) -->
             <line x1="1.5" y1="77" x2="1" y2="79" stroke="white" stroke-width="6" stroke-linecap="round"/>
-            <!-- Boot -->
             <path d="M-4 84 Q-6 87 -4 89 L6 89 Q8 87 6 84 Z" fill="#1a1a1a"/>
           </g>
 
           <!-- Right leg (kicking leg) -->
           <g id="right-leg">
-            <!-- Thigh (white shorts) -->
             <line x1="26" y1="52" x2="30" y2="64" stroke="white" stroke-width="7" stroke-linecap="round"/>
-            <!-- Shin (skin) -->
-            <line x1="30" y1="62" x2="34" y2="76" stroke="#E8B860" stroke-width="5" stroke-linecap="round"/>
-            <!-- Sock (red) -->
+            <line x1="30" y1="62" x2="34" y2="76" stroke="#F0C8A0" stroke-width="5" stroke-linecap="round"/>
             <line x1="34" y1="72" x2="36" y2="85" stroke="#A32D2D" stroke-width="6" stroke-linecap="round"/>
-            <!-- Sock band (white) -->
             <line x1="34.5" y1="77" x2="35" y2="79" stroke="white" stroke-width="6" stroke-linecap="round"/>
-            <!-- Boot -->
             <path d="M30 84 Q28 87 30 89 L40 89 Q42 87 40 84 Z" fill="#1a1a1a"/>
           </g>
 
           <!-- Torso / Jersey -->
           <g id="torso">
-            <!-- Jersey body (red) -->
             <path d="M4 16 L2 54 L34 54 L32 16 Z" fill="#A32D2D"/>
-            <!-- Jersey side shading -->
             <path d="M4 16 L2 54 L10 54 L12 16 Z" fill="rgba(0,0,0,0.1)"/>
-
-            <!-- White sleeve left -->
+            <!-- White sleeves -->
             <path d="M4 16 L-8 24 L-5 34 L6 26 Z" fill="white"/>
             <path d="M4 16 L-8 24 L-7 26 L5 18 Z" fill="rgba(0,0,0,0.05)"/>
-
-            <!-- White sleeve right -->
             <path d="M32 16 L44 24 L41 34 L30 26 Z" fill="white"/>
-
-            <!-- Collar (white V-neck) -->
+            <!-- Collar -->
             <path d="M10 16 L18 22 L26 16" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-
-            <!-- Number 10 front -->
+            <!-- #10 -->
             <text x="18" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="14" fill="white" opacity="0.85">10</text>
-
-            <!-- Jersey bottom trim -->
             <line x1="4" y1="53" x2="32" y2="53" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
           </g>
 
-          <!-- Arms (skin) -->
-          <line x1="-6" y1="28" x2="-10" y2="42" stroke="#E8B860" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="42" y1="28" x2="46" y2="42" stroke="#E8B860" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Arms -->
+          <line x1="-6" y1="28" x2="-10" y2="42" stroke="#F0C8A0" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="42" y1="28" x2="46" y2="42" stroke="#F0C8A0" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Captain's armband on left arm -->
+          <line x1="-7.5" y1="31" x2="-8.5" y2="34" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
 
-          <!-- Head -->
+          <!-- Head (Ødegaard-inspired: blonde hair, fair skin, sharper features) -->
           <g id="head">
-            <!-- Neck -->
-            <rect x="12" y="8" width="12" height="10" rx="4" fill="#E8B860"/>
-            <!-- Head shape -->
-            <ellipse cx="18" cy="2" r="13" ry="14" fill="#E8B860"/>
-            <!-- Hair (dark, textured) -->
-            <path d="M5 -2 Q6 -16 18 -16 Q30 -16 31 -2 Q29 -10 18 -11 Q7 -10 5 -2" fill="#1e1209"/>
-            <path d="M7 -1 Q8 -8 14 -10" fill="none" stroke="#1e1209" stroke-width="2"/>
-            <path d="M29 -1 Q28 -8 22 -10" fill="none" stroke="#1e1209" stroke-width="2"/>
+            <rect x="12" y="8" width="12" height="10" rx="4" fill="#F0C8A0"/>
+            <ellipse cx="18" cy="2" r="13" ry="14" fill="#F0C8A0"/>
+            <!-- Blonde hair, longer on top, swept back -->
+            <path d="M5 -2 Q5 -16 18 -17 Q31 -16 31 -2 Q29 -10 18 -12 Q7 -10 5 -2" fill="#C4A44A"/>
+            <path d="M6 -1 Q7 -9 13 -12" fill="none" stroke="#B89838" stroke-width="2.5"/>
+            <path d="M10 -2 Q12 -10 18 -13" fill="none" stroke="#D4B44A" stroke-width="1.5"/>
+            <path d="M30 -1 Q29 -9 23 -12" fill="none" stroke="#B89838" stroke-width="2"/>
+            <!-- Side hair flow -->
+            <path d="M5 -2 Q3 0 4 3" fill="none" stroke="#C4A44A" stroke-width="2.5" stroke-linecap="round"/>
             <!-- Ear -->
-            <ellipse cx="31" cy="0" rx="3" ry="4" fill="#D4A24E"/>
-            <!-- Eye -->
-            <circle cx="24" cy="-1" r="2" fill="#1e1209"/>
-            <circle cx="24.5" cy="-1.5" r="0.6" fill="white"/>
-            <!-- Eyebrow -->
-            <path d="M22 -4 L27 -5" stroke="#1e1209" stroke-width="1.2" stroke-linecap="round"/>
-            <!-- Mouth -->
-            <path d="M22 4 Q25 6 28 4" fill="none" stroke="#8B6530" stroke-width="0.8"/>
+            <ellipse cx="31" cy="0" rx="3" ry="4" fill="#E0B890"/>
+            <!-- Eye (sharper, more intense) -->
+            <circle cx="24" cy="-1" r="2" fill="#3a5a2a"/>
+            <circle cx="24" cy="-1" r="1" fill="#1e3a12"/>
+            <circle cx="24.5" cy="-1.5" r="0.5" fill="white"/>
+            <!-- Eyebrow (thicker, more defined) -->
+            <path d="M21 -4.5 L27 -5.5" stroke="#8a7a30" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Nose hint -->
+            <path d="M25 0 L26 2" stroke="#D0A880" stroke-width="0.8" stroke-linecap="round"/>
+            <!-- Slight focused expression -->
+            <path d="M22 4 Q24.5 5 27 4" fill="none" stroke="#9a7a60" stroke-width="0.9"/>
+            <!-- Stubble hint -->
+            <rect x="21" y="2" width="8" height="5" rx="3" fill="rgba(140,120,60,0.08)"/>
           </g>
         </g>
 
         <!-- Ball -->
-        <g id="ball" filter="url(#ballShadow)" transform="translate(205, 206)">
+        <g id="ball" filter="url(#ballShadow)">
           <circle cx="0" cy="0" r="8" fill="white"/>
           <path d="M-2.5 -4L0 -7L3 -4L2 -0.5L-2 -0.5Z" fill="#222" opacity="0.65"/>
           <path d="M-6 1.5L-4 -1.5L-1 1.5L-3.5 4Z" fill="#222" opacity="0.45"/>
           <path d="M2 2L4.5 -0.5L7 1L5 4.5Z" fill="#222" opacity="0.45"/>
           <path d="M-1 4L1 6.5L-2 7Z" fill="#222" opacity="0.35"/>
-          <!-- Ball shine -->
           <circle cx="-2" cy="-3" r="2" fill="white" opacity="0.4"/>
         </g>
       </svg>
@@ -220,20 +312,13 @@
       <!-- Jersey inset card -->
       <div class="jersey-card" id="jerseyCard">
         <svg viewBox="0 0 56 76" width="56" height="76">
-          <!-- Jersey back (red) -->
           <path d="M6 16 L6 62 L50 62 L50 16 L38 10 L18 10 Z" fill="#A32D2D"/>
-          <!-- Slight shading -->
           <path d="M6 16 L6 62 L16 62 L16 16 Z" fill="rgba(0,0,0,0.08)"/>
-          <!-- White sleeve hints -->
           <path d="M6 16 L0 22 L0 30 L6 24 Z" fill="white"/>
           <path d="M50 16 L56 22 L56 30 L50 24 Z" fill="white"/>
-          <!-- Collar back -->
           <path d="M18 10 L28 12 L38 10" fill="none" stroke="white" stroke-width="1.5"/>
-          <!-- CALEB text -->
           <text x="28" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="6.5" fill="white" letter-spacing="1.2">CALEB</text>
-          <!-- Number 10 -->
           <text x="28" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="white">10</text>
-          <!-- Bottom trim -->
           <line x1="8" y1="61" x2="48" y2="61" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
         </svg>
       </div>

@@ -31,7 +31,69 @@ function startClock() {
   }, 1000);
 }
 
-// Audio
+// ── Text-to-speech commentary (fallback when mp3s are empty) ──
+const commentary = {
+  kickoff: [
+    "We are underway. Caleb, ready. Let's see what this session brings.",
+    "The whistle blows, and we're off! A new session begins.",
+  ],
+  dribble: [
+    "He's on the ball. Caleb, number ten, driving forward.",
+    "Caleb picks it up, looking to make something happen.",
+  ],
+  working: [
+    "Caleb with the ball at his feet, working it beautifully.",
+    "Patient build-up play here from number ten.",
+  ],
+  goal: [
+    "OH HE'S DONE IT! Caleb! Caleb finishes it! And the codebase has no answer!",
+    "A goal of pure inevitability. Caleb. Number ten. Here it is!",
+    "GOAL! The terminal erupts! Tests are green! Caleb has done it again!",
+    "Magnificent! The code compiles, the tests pass, and Caleb wheels away in celebration!",
+    "Remember the name! Caleb, number ten, with a finish that would grace any highlight reel!",
+  ],
+  miss: [
+    "Oh, he'll regret that. A glorious chance, and the build is broken.",
+    "Off target! The codebase survives, but only just.",
+  ],
+  var: [
+    "And we wait. The referee wants another look at this one.",
+    "VAR is checking. The tension builds.",
+  ],
+  assist: [
+    "Lovely work! The subagent plays it through.",
+    "A superb assist. Teamwork at its finest.",
+  ],
+};
+
+let speechVoice = null;
+
+function initVoice() {
+  const voices = speechSynthesis.getVoices();
+  speechVoice = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('daniel'))
+    || voices.find(v => v.lang.startsWith('en-GB'))
+    || voices.find(v => v.lang.startsWith('en'))
+    || voices[0];
+}
+
+speechSynthesis.onvoiceschanged = initVoice;
+initVoice();
+
+function speak(type) {
+  if (muted) return;
+  speechSynthesis.cancel();
+  const lines = commentary[type];
+  if (!lines) return;
+  const line = lines[Math.floor(Math.random() * lines.length)];
+  const utter = new SpeechSynthesisUtterance(line);
+  utter.voice = speechVoice;
+  utter.rate = type === 'goal' ? 1.15 : 1.0;
+  utter.pitch = type === 'goal' ? 1.2 : 1.0;
+  utter.volume = 0.9;
+  speechSynthesis.speak(utter);
+}
+
+// ── Audio with TTS fallback ──
 const sounds = {};
 const soundFiles = {
   kickoff: 'sounds/kickoff.mp3',
@@ -47,22 +109,37 @@ const soundFiles = {
   'goal-5': 'sounds/goal-5.mp3',
 };
 
+const audioReady = {};
+
 Object.entries(soundFiles).forEach(([key, path]) => {
   const audio = new Audio(path);
   audio.preload = 'auto';
+  audio.addEventListener('loadedmetadata', () => {
+    if (audio.duration > 0.1) audioReady[key] = true;
+  });
   sounds[key] = audio;
 });
 
-function playSound(name) {
+function playSound(name, eventType) {
   if (muted) return;
-  const audio = sounds[name];
-  if (!audio) return;
-  audio.currentTime = 0;
-  audio.play().catch(() => {});
+  if (audioReady[name]) {
+    const audio = sounds[name];
+    audio.currentTime = 0;
+    audio.play().catch(() => speak(eventType || name));
+  } else {
+    speak(eventType || name);
+  }
 }
 
 function playGoalSound() {
-  playSound(`goal-${Math.floor(Math.random() * 5) + 1}`);
+  const key = `goal-${Math.floor(Math.random() * 5) + 1}`;
+  if (audioReady[key]) {
+    const audio = sounds[key];
+    audio.currentTime = 0;
+    audio.play().catch(() => speak('goal'));
+  } else {
+    speak('goal');
+  }
 }
 
 function showBanner(text, sub, cls, duration = 2800) {
@@ -112,7 +189,7 @@ function handleEvent(type, payload) {
     case 'kickoff':
       setState('kickoff');
       showBanner('KICK OFF', 'Session started', 'kickoff-banner', 2200);
-      playSound('kickoff');
+      playSound('kickoff', 'kickoff');
       goals = 0;
       misses = 0;
       goalsEl.textContent = '0';
@@ -125,15 +202,15 @@ function handleEvent(type, payload) {
     case 'dribble':
       setState('dribble');
       setStatus(`Dribbling${detail ? ' — ' + detail : ''}`, 'active');
-      playSound('dribble');
-      resetToIdle(4500);
+      playSound('dribble', 'dribble');
+      resetToIdle(12000);
       break;
 
     case 'working':
       setState('working');
       setStatus(`On the ball${detail ? ' — ' + detail : ''}`, 'active');
-      playSound('working');
-      resetToIdle(5000);
+      playSound('working', 'working');
+      resetToIdle(15000);
       break;
 
     case 'goal':
@@ -155,7 +232,7 @@ function handleEvent(type, payload) {
       missesEl.style.transform = 'scale(1.5)';
       setTimeout(() => missesEl.style.transform = '', 400);
       showBanner('OFF TARGET', 'Build error', 'miss-banner', 2200);
-      playSound('miss');
+      playSound('miss', 'miss');
       setStatus('Off target — build broken', 'error');
       resetToIdle(3500);
       break;
@@ -164,7 +241,7 @@ function handleEvent(type, payload) {
       setState('var');
       varIcon.classList.add('show');
       showBanner('VAR CHECK', 'Reviewing notification...', null, 3200);
-      playSound('var');
+      playSound('var', 'var');
       setStatus('VAR reviewing...', 'active');
       setTimeout(() => varIcon.classList.remove('show'), 3200);
       resetToIdle(4000);
@@ -173,7 +250,7 @@ function handleEvent(type, payload) {
     case 'assist':
       setState('assist');
       showBanner('ASSIST!', 'Subagent delivery', null, 2200);
-      playSound('assist');
+      playSound('assist', 'assist');
       setStatus('Subagent assist complete', 'connected');
       resetToIdle(2800);
       break;
@@ -219,5 +296,6 @@ document.addEventListener('keydown', (e) => {
 muteBtn.addEventListener('click', () => {
   muted = !muted;
   muteBtn.classList.toggle('muted', muted);
+  speechSynthesis.cancel();
   Object.values(sounds).forEach(s => s.pause());
 });

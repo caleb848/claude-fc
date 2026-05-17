@@ -288,6 +288,14 @@ body {
 .status-text { opacity: 0.5; flex: 1; }
 .status-keys { opacity: 0.2; font-size: 10px; }
 
+/* ── Default positions (CSS transform, no SVG attr) ── */
+#player { transform: translate(160px, 100px); }
+#ball { transform: translate(205px, 206px); }
+#goalkeeper { transform: translate(650px, 108px); }
+#defender1 { transform: translate(480px, 80px); }
+#defender2 { transform: translate(520px, 150px); }
+#defender3 { transform: translate(430px, 170px); }
+
 /* ══════════════════════════════
    Animations by data-state
    ══════════════════════════════ */
@@ -302,84 +310,121 @@ body {
   50% { transform: translate(160px, 98px); }
 }
 
-/* Dribble / Working */
+/* Dribble / Working: player runs forward across the pitch */
 [data-state="dribble"] #player,
 [data-state="working"] #player {
-  animation: player-run 0.4s ease-in-out infinite;
+  animation: player-run-forward 3s ease-in-out infinite;
 }
 
 [data-state="dribble"] #ball,
 [data-state="working"] #ball {
-  animation: ball-dribble 0.3s ease-in-out infinite;
+  animation: ball-run-forward 3s ease-in-out infinite;
 }
 
 [data-state="dribble"] #right-leg,
 [data-state="working"] #right-leg {
-  animation: leg-stride 0.4s ease-in-out infinite;
+  animation: leg-stride 0.35s ease-in-out infinite;
   transform-origin: 26px 52px;
 }
 
 [data-state="dribble"] #left-leg,
 [data-state="working"] #left-leg {
-  animation: leg-stride-alt 0.4s ease-in-out infinite;
+  animation: leg-stride-alt 0.35s ease-in-out infinite;
   transform-origin: 10px 52px;
 }
 
-@keyframes player-run {
-  0%, 100% { transform: translate(160px, 100px); }
-  50% { transform: translate(163px, 96px); }
+[data-state="dribble"] #head,
+[data-state="working"] #head {
+  animation: head-bob 0.35s ease-in-out infinite;
 }
 
-@keyframes ball-dribble {
-  0%, 100% { transform: translate(205px, 206px); }
-  50% { transform: translate(212px, 204px); }
+@keyframes player-run-forward {
+  0% { transform: translate(120px, 105px); }
+  25% { transform: translate(220px, 95px); }
+  50% { transform: translate(310px, 100px); }
+  75% { transform: translate(240px, 108px); }
+  100% { transform: translate(120px, 105px); }
+}
+
+@keyframes ball-run-forward {
+  0% { transform: translate(168px, 210px); }
+  25% { transform: translate(268px, 200px); }
+  50% { transform: translate(358px, 205px); }
+  75% { transform: translate(288px, 213px); }
+  100% { transform: translate(168px, 210px); }
 }
 
 @keyframes leg-stride {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(12deg); }
+  0% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+  100% { transform: rotate(-18deg); }
 }
 
 @keyframes leg-stride-alt {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-10deg); }
+  0% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+  100% { transform: rotate(18deg); }
 }
 
-/* Goal */
+@keyframes head-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+/* Goal: player sprints forward, shoots, then celebrates */
+[data-state="goal"] #player {
+  animation: goal-run-shoot 3.5s ease-in-out forwards;
+}
+
 [data-state="goal"] #ball {
-  animation: shoot 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: shoot 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards;
 }
 
 [data-state="goal"] #right-leg {
-  animation: kick-power 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation: kick-power 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s forwards;
   transform-origin: 26px 52px;
 }
 
-[data-state="goal"] #player {
-  animation: goal-celebrate 2s ease-in-out 0.7s;
+[data-state="goal"] #left-leg {
+  animation: plant-foot 0.4s ease-out 0.7s forwards;
+  transform-origin: 10px 52px;
+}
+
+@keyframes goal-run-shoot {
+  0% { transform: translate(160px, 100px); }
+  15% { transform: translate(250px, 95px); }
+  25% { transform: translate(340px, 100px); }
+  /* arrive at shooting position */
+  35% { transform: translate(380px, 100px); }
+  /* hold for the kick */
+  45% { transform: translate(380px, 100px); }
+  /* celebrate — jump and arms up */
+  55% { transform: translate(380px, 72px) rotate(-8deg); }
+  65% { transform: translate(380px, 100px) rotate(0deg); }
+  75% { transform: translate(380px, 78px) rotate(6deg); }
+  85% { transform: translate(380px, 100px); }
+  95% { transform: translate(380px, 85px); }
+  100% { transform: translate(380px, 100px); }
 }
 
 @keyframes shoot {
-  0% { transform: translate(205px, 206px) scale(1); }
-  25% { transform: translate(350px, 160px) scale(1); }
-  60% { transform: translate(500px, 140px) scale(0.9); }
+  0% { transform: translate(425px, 206px) scale(1); }
+  20% { transform: translate(500px, 165px) scale(1); }
+  50% { transform: translate(580px, 145px) scale(0.9); }
   100% { transform: translate(680px, 138px) scale(0.75); }
 }
 
 @keyframes kick-power {
   0% { transform: rotate(0deg); }
-  30% { transform: rotate(-40deg); }
-  60% { transform: rotate(20deg); }
+  25% { transform: rotate(-45deg); }
+  50% { transform: rotate(25deg); }
   100% { transform: rotate(0deg); }
 }
 
-@keyframes goal-celebrate {
-  0%, 100% { transform: translate(160px, 100px); }
-  15% { transform: translate(160px, 78px) rotate(-5deg); }
-  30% { transform: translate(160px, 100px); }
-  45% { transform: translate(160px, 82px) rotate(5deg); }
-  60% { transform: translate(160px, 100px); }
-  75% { transform: translate(160px, 88px); }
+@keyframes plant-foot {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
 }
 
 /* Miss */
@@ -450,3 +495,151 @@ body {
   40% { transform: translateX(5px); }
   70% { transform: translateX(-2px); }
 }
+
+/* ══════════════════════════════
+   Defender animations
+   ══════════════════════════════ */
+
+/* Idle: defenders shift weight */
+[data-state="idle"] #defender1 { animation: def-idle 3.5s ease-in-out infinite; }
+[data-state="idle"] #defender2 { animation: def-idle 4s ease-in-out 0.5s infinite; }
+[data-state="idle"] #defender3 { animation: def-idle 3.2s ease-in-out 1s infinite; }
+[data-state="idle"] #goalkeeper { animation: gk-idle 3s ease-in-out infinite; }
+
+@keyframes def-idle {
+  0%, 100% { transform: translate(var(--dx, 0), var(--dy, 0)); }
+  50% { transform: translate(var(--dx, 0), calc(var(--dy, 0px) - 2px)); }
+}
+
+[data-state="idle"] #defender1 { --dx: 480px; --dy: 80px; animation: def1-idle 3.5s ease-in-out infinite; }
+[data-state="idle"] #defender2 { --dx: 520px; --dy: 150px; animation: def2-idle 4s ease-in-out infinite; }
+[data-state="idle"] #defender3 { --dx: 430px; --dy: 170px; animation: def3-idle 3.2s ease-in-out infinite; }
+
+@keyframes def1-idle {
+  0%, 100% { transform: translate(480px, 80px); }
+  50% { transform: translate(480px, 78px); }
+}
+@keyframes def2-idle {
+  0%, 100% { transform: translate(520px, 150px); }
+  50% { transform: translate(520px, 148px); }
+}
+@keyframes def3-idle {
+  0%, 100% { transform: translate(430px, 170px); }
+  50% { transform: translate(430px, 168px); }
+}
+@keyframes gk-idle {
+  0%, 100% { transform: translate(650px, 108px); }
+  50% { transform: translate(650px, 106px); }
+}
+
+/* Dribble / Working: defenders shuffle and close down */
+[data-state="dribble"] #defender1,
+[data-state="working"] #defender1 {
+  animation: def1-close 0.6s ease-in-out infinite;
+}
+[data-state="dribble"] #defender2,
+[data-state="working"] #defender2 {
+  animation: def2-close 0.7s ease-in-out infinite;
+}
+[data-state="dribble"] #defender3,
+[data-state="working"] #defender3 {
+  animation: def3-close 0.55s ease-in-out infinite;
+}
+[data-state="dribble"] #goalkeeper,
+[data-state="working"] #goalkeeper {
+  animation: gk-ready 0.8s ease-in-out infinite;
+}
+
+@keyframes def1-close {
+  0% { transform: translate(480px, 80px); }
+  50% { transform: translate(460px, 85px); }
+  100% { transform: translate(480px, 80px); }
+}
+@keyframes def2-close {
+  0% { transform: translate(520px, 150px); }
+  50% { transform: translate(500px, 145px); }
+  100% { transform: translate(520px, 150px); }
+}
+@keyframes def3-close {
+  0% { transform: translate(430px, 170px); }
+  50% { transform: translate(410px, 162px); }
+  100% { transform: translate(430px, 170px); }
+}
+@keyframes gk-ready {
+  0%, 100% { transform: translate(650px, 108px); }
+  25% { transform: translate(650px, 115px); }
+  75% { transform: translate(650px, 100px); }
+}
+
+/* Goal: defenders get beaten — step aside in despair */
+[data-state="goal"] #defender1 {
+  animation: def1-beaten 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+[data-state="goal"] #defender2 {
+  animation: def2-beaten 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards;
+}
+[data-state="goal"] #defender3 {
+  animation: def3-beaten 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+[data-state="goal"] #goalkeeper {
+  animation: gk-dive 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+}
+
+@keyframes def1-beaten {
+  0% { transform: translate(480px, 80px); }
+  40% { transform: translate(490px, 72px) rotate(5deg); }
+  100% { transform: translate(505px, 68px) rotate(8deg); }
+}
+@keyframes def2-beaten {
+  0% { transform: translate(520px, 150px); }
+  40% { transform: translate(530px, 162px) rotate(-4deg); }
+  100% { transform: translate(545px, 170px) rotate(-6deg); }
+}
+@keyframes def3-beaten {
+  0% { transform: translate(430px, 170px); }
+  50% { transform: translate(440px, 180px) rotate(-3deg); }
+  100% { transform: translate(450px, 185px) rotate(-5deg); }
+}
+@keyframes gk-dive {
+  0% { transform: translate(650px, 108px); }
+  40% { transform: translate(652px, 85px) rotate(-15deg); }
+  100% { transform: translate(655px, 80px) rotate(-25deg); }
+}
+
+/* Miss: defenders relax, goalkeeper stays */
+[data-state="miss"] #defender1 {
+  animation: def1-relax 1s ease-out forwards;
+}
+[data-state="miss"] #defender2 {
+  animation: def2-relax 1s ease-out 0.1s forwards;
+}
+[data-state="miss"] #goalkeeper {
+  animation: gk-relief 1s ease-out 0.3s forwards;
+}
+
+@keyframes def1-relax {
+  0% { transform: translate(480px, 80px); }
+  50% { transform: translate(482px, 82px); }
+  100% { transform: translate(480px, 80px); }
+}
+@keyframes def2-relax {
+  0% { transform: translate(520px, 150px); }
+  50% { transform: translate(522px, 152px); }
+  100% { transform: translate(520px, 150px); }
+}
+@keyframes gk-relief {
+  0% { transform: translate(650px, 108px); }
+  30% { transform: translate(650px, 104px); }
+  100% { transform: translate(650px, 108px); }
+}
+
+/* VAR: everyone freezes, slight tension */
+[data-state="var"] #defender1 { animation: def1-idle 3.5s ease-in-out infinite; }
+[data-state="var"] #defender2 { animation: def2-idle 4s ease-in-out infinite; }
+[data-state="var"] #goalkeeper { animation: gk-idle 3s ease-in-out infinite; }
+
+/* Kickoff: defenders reset to position */
+[data-state="kickoff"] #defender1 { animation: def1-idle 3.5s ease-in-out infinite; }
+[data-state="kickoff"] #defender2 { animation: def2-idle 4s ease-in-out infinite; }
+[data-state="kickoff"] #defender3 { animation: def3-idle 3.2s ease-in-out infinite; }
+[data-state="kickoff"] #goalkeeper { animation: gk-idle 3s ease-in-out infinite; }
